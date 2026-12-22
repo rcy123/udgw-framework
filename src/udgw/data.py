@@ -222,7 +222,7 @@ class PreprocessState:
             if values.shape != (n,) or not np.isfinite(values).all():
                 raise DataError(f"malformed preprocess state field {name!r}")
             setattr(state, name, [float(v) for v in values])
-        if any(s <= 0 for s in state.std) or any(h <= l for l, h in zip(state.z_low, state.z_high)):
+        if any(s <= 0 for s in state.std) or any(high <= low for low, high in zip(state.z_low, state.z_high)):
             raise DataError("preprocess state has non-positive std or empty clip range")
         return state
 

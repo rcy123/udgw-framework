@@ -90,7 +90,6 @@ def test_preprocessor_output_contract(tmp_path):
 
 
 def test_patch_sampler_bounds_reproducibility_and_foreground():
-    rng = np.random.default_rng(0)
     fovs, masks = [], []
     for _ in range(3):
         m = np.zeros((48, 64), np.uint8)
