@@ -1,0 +1,29 @@
+{
+  "name": "unet_drive_bce_dice",
+  "seed": 1,
+  "dataset": "DRIVE",
+  "data_root": null,
+  "output_dir": "runs",
+  "protocol_dir": null,
+  "split": {"strategy": "image", "val_fraction": 0.2, "split_seed": 3407},
+  "model": {"name": "unet", "params": {"in_channels": 3, "out_channels": 1, "base_channels": 64}},
+  "loss": {"name": "bce_dice", "dice_weight": 1.0},
+  "optim": {"name": "adam", "lr": 0.0005, "weight_decay": 1e-05, "grad_clip": 0.0},
+  "schedule": {"name": "cosine", "unit": "update", "eta_min": 1e-06, "warmup_updates": 0},
+  "train": {
+    "epochs": 40,
+    "patches_per_epoch": 16000,
+    "batch_size": 32,
+    "grad_accum": 2,
+    "amp": false,
+    "num_workers": 0,
+    "early_stop_patience": 10,
+    "ema_decay": 0.0,
+    "deterministic": true,
+    "save_every": 10,
+    "init_from": null
+  },
+  "patch": {"size": 128, "foreground_fraction": 0.0, "augment": true},
+  "infer": {"patch_size": 128, "stride": 64, "batch_size": 16, "amp": false},
+  "select": {"metric": "macro_auc", "threshold": 0.5}
+}

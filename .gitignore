@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+.venv-*/
+venv/
+
+# Logs
+*.log
+
+# Local experiment artefacts (never commit runs, data or ledgers)
+runs/
+data/
+*.pth
+*.pt
+*.npz
+*.npy
