@@ -127,9 +127,12 @@ def _discover_hrf(root: Path) -> DatasetIndex:
     base = root / "HRF"
     samples: list[Sample] = []
     for subset in HRF_SUBSETS:
-        images = sorted((base / subset).glob("*.jpg")) + sorted((base / subset).glob("*.JPG"))
-        for img in images:
-            stem = img.stem
+        by_stem = {}
+        for pattern in ("*.jpg", "*.JPG"):
+            for img in (base / subset).glob(pattern):
+                by_stem.setdefault(img.stem, img)  # case-insensitive filesystems list .JPG twice
+        for stem in sorted(by_stem):
+            img = by_stem[stem]
             sid = f"{subset}/{stem}"
             samples.append(Sample(
                 id=sid, subject=sid, image=str(_require(img, "HRF image")),

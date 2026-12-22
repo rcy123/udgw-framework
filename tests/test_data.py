@@ -34,6 +34,25 @@ def test_discover_drive_layout_including_official_test(mini_drive):
         index.get("does-not-exist")
 
 
+def test_discover_hrf_dedupes_mixed_image_extensions(tmp_path):
+    import numpy as np
+    from PIL import Image
+
+    rng = np.random.default_rng(0)
+    base = tmp_path / "HRF"
+    for subset, filename, manual in (("healthy", "01_h.jpg", "01_h.tif"), ("healthy", "02_h.jpg", "02_h.tif"),
+                                     ("diabetic_retinopathy", "01_dr.JPG", "01_dr.tif")):
+        (base / subset).mkdir(parents=True, exist_ok=True)
+        Image.fromarray(rng.integers(0, 255, (12, 12, 3), dtype=np.uint8), mode="RGB").save(base / subset / filename)
+        (base / f"{subset}_manualsegm").mkdir(parents=True, exist_ok=True)
+        Image.fromarray(np.zeros((12, 12), np.uint8), mode="L").save(base / f"{subset}_manualsegm" / manual)
+    index = discover(tmp_path, "HRF")
+    ids = index.ids()
+    assert len(ids) == len(set(ids)) == 3
+    assert set(index.official_test_ids) == set(ids)
+    assert index.get("healthy/01_h").fov is None
+
+
 def test_discover_reports_missing_data(tmp_path):
     with pytest.raises(DataError, match="no images"):
         discover(tmp_path, "DRIVE")
